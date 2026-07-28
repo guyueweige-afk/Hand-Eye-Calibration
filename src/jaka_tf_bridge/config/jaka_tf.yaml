@@ -1,0 +1,19 @@
+jaka_tf_bridge:
+  ros__parameters:
+    robot_ip: 192.168.1.100
+    robot_port: 10001
+
+    # 已确认：user_id=0、tool_id=0，且两者偏移均为0。
+    base_frame: jaka_base
+    flange_frame: jaka_flange
+    required_user_id: 0
+    required_tool_id: 0
+
+    pose_topic: /jaka/flange_pose
+    latency_topic: /jaka/query_latency_ms
+
+    # 停稳后采样的手眼标定，10 Hz足够。
+    publish_rate_hz: 10.0
+    socket_timeout_sec: 0.30
+    reconnect_interval_sec: 1.0
+    frame_check_period_sec: 5.0

@@ -1,0 +1,36 @@
+charuco_pose_test:
+  ros__parameters:
+    image_topic: /arm_camera/color/image_raw
+    camera_info_topic: /arm_camera/color/camera_info
+
+    annotated_topic: /charuco/annotated
+    pose_topic: /charuco/pose
+    reprojection_error_topic: /charuco/reprojection_error_px
+    max_point_error_topic: /charuco/max_point_error_px
+    charuco_corner_count_topic: /charuco/corner_count
+    marker_count_topic: /charuco/marker_count
+
+    marker_frame: handeye_marker
+    publish_tf: true
+
+    # Requires opencv-contrib-python, not the headless wheel.
+    show_window: true
+    window_name: Official OpenCV ChArUco
+
+    # Must match the newly generated OpenCV board.
+    squares_x: 11
+    squares_y: 8
+    square_length_m: 0.015
+    marker_length_m: 0.011
+    legacy_pattern: false
+
+    min_charuco_corners: 8
+    min_adjacent_markers: 2
+    try_refine_markers: true
+
+    refine_pose_lm: true
+    axis_length_m: 0.05
+
+    max_publish_rms_px: 2.0
+    abnormal_error_threshold_px: 1.0
+    max_annotated_abnormal_points: 15
